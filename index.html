@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Guess the Password</title>
+  <style>
+    body {
+      background-color: black;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 100px;
+    }
+    input {
+      padding: 10px;
+      font-size: 16px;
+      margin: 10px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .message {
+      margin-top: 20px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Guess the Password</h1>
+  <input type="text" id="guessInput" placeholder="Enter password">
+  <button onclick="checkPassword()">Submit</button>
+  <div class="message" id="message"></div>
+
+  <script>
+    const correctPassword = "password"; // كلمة السر الجديدة
+    let attempts = 7;
+
+    function checkPassword() {
+      const guess = document.getElementById("guessInput").value;
+      if (guess === correctPassword) {
+        document.getElementById("message").innerHTML = "🎉 مبروك فتحت الباسورد!";
+      } else {
+        attempts--;
+        if (attempts > 0) {
+          document.getElementById("message").innerHTML =
+            "❌ غلط! باقي " + attempts + " محاولات.";
+        } else {
+          document.getElementById("message").innerHTML =
+            "💀 خلصت المحاولات! الباسورد كان: " + correctPassword;
+        }
+      }
+    }
+  </script>
+</body>
+</html>
